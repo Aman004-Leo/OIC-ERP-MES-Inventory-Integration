@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:demo="urn:example:inventory">
+  <soap:Body>
+    <demo:SubmitInventoryAcknowledgement>
+      <demo:TransactionId>DEMO-TXN-001</demo:TransactionId>
+      <demo:ItemId>DEMO-ITEM-01</demo:ItemId>
+      <demo:Quantity unit="EA">10</demo:Quantity>
+      <demo:Status>ACCEPTED</demo:Status>
+    </demo:SubmitInventoryAcknowledgement>
+  </soap:Body>
+</soap:Envelope>

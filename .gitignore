@@ -1,0 +1,10 @@
+# Never commit local credentials or environment exports
+.env
+.env.*
+*.iar
+*.pem
+*.key
+*.p12
+*.jks
+local/
+private/

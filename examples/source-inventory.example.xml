@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<InventoryAcknowledgement>
+  <TransactionId>DEMO-TXN-001</TransactionId>
+  <ItemId>DEMO-ITEM-01</ItemId>
+  <Quantity>10</Quantity>
+  <Unit>EA</Unit>
+  <Status>ACCEPTED</Status>
+</InventoryAcknowledgement>

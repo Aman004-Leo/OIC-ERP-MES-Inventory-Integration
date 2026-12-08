@@ -4,7 +4,7 @@ All cases are proposed acceptance tests for a synthetic sandbox implementation. 
 
 | ID | Scenario | Expected outcome |
 | --- | --- | --- |
-| TC01 | One valid inventory file | Insert initial DB file record; download/stage as designed, invoke target and update that record with success |
+| TC01 | One valid inventory file | Download and read source data; insert initial DB file record, prepare target data, invoke MES and update that record with success |
 | TC02 | No available files | No file-processing or MES invocation; confirm actual no-file branch |
 | TC03 | Multiple valid files | Each file has its own tracking record and correlated final DB update |
 | TC04 | Invalid XML | Controlled failure and recoverable input; no invalid MES request |

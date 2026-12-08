@@ -13,12 +13,12 @@ Documentation of a scheduled inventory acknowledgement orchestration, based on s
 | Availability | Switch, item count > 0 | Process nonempty file collections |
 | Iteration | For Each, nested Scope | Process each file in a scoped block |
 | Intake | Map, file-download Invoke, two Stage File reads | Access and interpret source representation |
-| Tracking | Map, insert-details Invoke, Assign | Register processing information |
+| Tracking | Map, insert-details Invoke, Assign | Insert initial file processing record in database |
 | Source removal | Map, remove-file Invoke | Perform source file removal operation |
 | Preparation | Map, Stage File write/read | Prepare target-format representation |
 | Delivery | Scope, While, service Scope, Map, Invoke, Assign | Invoke target service and evaluate outcome |
 | Recovery | Default Handler, Switch, Assign, Wait | Evaluate retry limit and delay another attempt where applicable |
-| Finalization | Success/otherwise Switch and update-details invokes | Record processing outcomes |
+| Finalization | Success/otherwise Switch and update-details invokes | Update database file process details on success or otherwise |
 
 ## Data transformation
 
@@ -26,7 +26,7 @@ The workflow shows source Stage File reads and target Stage File write/read acti
 
 ## Tracking and transaction boundaries
 
-The visible order places a tracking insert before source removal, and outcome updates after service invocation. It does not establish whether complete source content is durably stored, whether operations are atomic, or whether deduplication is enforced. A robust reference design would retain an immutable input or recoverable payload until delivery is confirmed, persist a correlation key, and reconcile incomplete outcomes. These are proposed safeguards.
+The visible order places a database insert before source removal, and a database update after the MES invocation/retry section in each outcome route. The intended correlation is to update the existing file tracking record using its stable identifier rather than create new tracking rows during retries. Exact keys, column mappings and status values are not disclosed. See [database tracking](Database_Tracking.md). It does not establish whether complete source content is durably stored, whether operations are atomic, or whether deduplication is enforced. A robust reference design would retain an immutable input or recoverable payload until delivery is confirmed, persist a correlation key, and reconcile incomplete outcomes. These are proposed safeguards.
 
 ## Operational constraints
 

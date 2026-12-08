@@ -1,10 +1,10 @@
 Test ID,Scenario,Expected behavior,Actual result,Status,Evidence basis
-TC01,Single valid file,Target invocation and success tracking,,NOT RUN,Observed design
+TC01,Single valid file,Initial DB insert and correlated final success update after target invocation,,NOT RUN,Observed design
 TC02,No files,No downstream invocation,,NOT RUN,Proposed acceptance criterion
-TC03,Multiple files,Independent file outcomes,,NOT RUN,Observed loop
+TC03,Multiple files,Independent file records and correlated final DB updates,,NOT RUN,Observed loop
 TC04,Malformed XML,Preserve input and reject invalid request,,NOT RUN,Proposed safeguard
-TC05,Transient target fault,Bounded retry and eventual success,,NOT RUN,Observed retry design
-TC06,Persistent target fault,Stop retry and track failure,,NOT RUN,Observed alternate route
+TC05,Transient target fault,Bounded retry and final success update to existing DB record,,NOT RUN,Observed retry design
+TC06,Persistent target fault,Stop retry and update existing DB record via Otherwise route,,NOT RUN,Observed alternate route
 TC07,Tracking insert failure,Prevent unsafe source removal,,NOT RUN,Proposed safeguard
 TC08,Duplicate or ambiguous delivery,Avoid duplicate transaction effects,,NOT RUN,Proposed safeguard
-TC09,Tracking update failure,Reconcile without blind resubmission,,NOT RUN,Proposed safeguard
+TC09,Tracking update failure,Identify unresolved DB record and reconcile without blind resubmission,,NOT RUN,Proposed safeguard

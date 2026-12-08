@@ -16,11 +16,15 @@ flowchart TD
  G -. Subject to loop condition .-> A
  C --> I[Post-loop outcome switch]
  H -. Subject to loop condition .-> I
- I -->|Success| J[Update tracking details]
- I -->|Otherwise| K[Alternate tracking update]
+ I -->|Success| J[DB: update file process details - success]
+ I -->|Otherwise| K[DB: update file process details - failure]
 ```
 
 This diagram is conceptual. The exact counter initialization, increments, loop termination, wait duration, and status values are not visible. The presence of a retry mechanism is observed; its bounded execution and runtime behavior are not verified. No rethrow or global handler is visible in the supplied images.
+
+## Final outcome persistence
+
+The success and Otherwise routes each contain a database update invocation after the retry-capable service section. The intended behavior is to persist the final processing outcome for the file, including a failure outcome when retry exhaustion reaches the Otherwise route. An unexpected fault before or within the update can leave the original record unresolved; recovery and reconciliation are not verified. See [database tracking](Database_Tracking.md).
 
 ## Proposed safe retry policy
 

@@ -15,13 +15,13 @@ flowchart TD
     A[Source ERP file location] --> B[Scheduled OIC file discovery]
     B --> C{Files available?}
     C -->|Yes| D[Per-file scope: download and stage reads]
-    D --> E[Insert file tracking details]
+    D --> E[DB: insert initial file processing record]
     E --> F[Source file removal action]
     F --> G[Write and read target-format staged data]
     G --> H[Scoped MES service call with retry loop]
     H --> I{Inventory update success?}
-    I -->|Yes| J[Update processing details: success path]
-    I -->|Otherwise| K[Update processing details: alternate path]
+    I -->|Yes| J[DB: update file process details - success]
+    I -->|Otherwise| K[DB: update file process details - failure]
     C -->|No| L[No-file behavior not shown]
 ```
 
@@ -32,10 +32,16 @@ The diagram is a generic reconstruction of visible design actions, not an execut
 - Scheduled file discovery and item-count routing.
 - Per-file iteration and nested scopes.
 - File download and multiple Stage File operations.
-- Database-oriented file tracking before delivery and outcome updates after delivery.
+- Database-backed file processing lifecycle: insert initial file details before source removal; after the MES outcome switch, map and invoke the database update in both the success and failure routes.
 - Target service invocation inside a While loop with scoped default fault handler.
 - Retry-limit condition, assignment and wait actions.
 - Separate success and otherwise processing routes.
+
+## Database file processing lifecycle
+
+The initial database insert registers each downloaded file for processing. After staging, transformation and the scoped MES call/retry loop, the outcome Switch selects either the inventory-update success route or the Otherwise route. Both routes contain a mapper and database invoke to update file process details. The intended design correlates these updates with the initial file record, recording the final processing outcome rather than inserting a new record for every retry. Actual key fields, status values and database schema are confidential and not verified.
+
+See [Database tracking design](docs/Database_Tracking.md) for the generic lifecycle and recovery considerations.
 
 ## Technology stack
 
@@ -58,6 +64,7 @@ Specific transport settings, SOAP operation, schema and database technology are 
 | [Architecture](docs/Architecture.md) | System boundaries and logical diagrams |
 | [Integration flow](docs/Integration_Flow.md) | Seven workflow sections and observed actions |
 | [Technical design](docs/Technical_Design.md) | Components, staging, tracking and control flow |
+| [Database tracking](docs/Database_Tracking.md) | Initial insert and final success/failure updates |
 | [Error handling](docs/Error_Handling.md) | Retry design and recovery considerations |
 | [Example payloads](examples/README.md) | Independently authored synthetic XML |
 | [Test cases](docs/Test_Cases.md) | Planned scenarios and acceptance criteria |
